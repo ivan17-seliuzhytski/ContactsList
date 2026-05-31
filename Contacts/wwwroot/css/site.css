@@ -1,0 +1,117 @@
+body {
+    font-family: sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px
+}
+
+button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+}
+
+    .btn-add, .btn-warning {
+        background-color: #28a745;
+    }
+
+    .btn-delete {
+        background-color: #dc3545;
+    }
+
+    .btn-cancel {
+        background-color: #6c757d;
+    }
+
+.contacts-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+    .contacts-table th,
+    .contacts-table td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #b2b5b8;
+    }
+
+    .contacts-table th {
+        background-color: #343a40;
+        color: white;
+    }
+
+    .contacts-table tr:hover {
+        background-color: #f1f3f5;
+    }
+
+    .clickable-row {
+        cursor: pointer;
+    }
+
+dialog {
+    width: 400px;
+    border: none;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+    dialog::backdrop {
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 3px;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 7px;
+        box-sizing: border-box;
+        border: 1px solid #b2b5b8;
+        border-radius: 5px;
+    }
+
+    .form-footer {
+        display: flex;
+        justify-content: right;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .form-footer-space {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+
+    .input-error {
+        color: #dc3545;
+        font-size: 12px;
+        display: block;
+        margin-top: 3px;
+    }

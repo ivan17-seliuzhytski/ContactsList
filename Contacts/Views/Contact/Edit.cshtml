@@ -1,0 +1,30 @@
+@model Contacts.Models.Contact
+
+<h3>Редактировать контакт</h3>
+<form asp-action="Save" asp-controller="Contact" method="post" id="contactForm">
+    <input type="hidden" asp-for="Id" id="contactIdField" />
+
+    <div class="form-group">
+        <label>Имя:</label>
+        <input asp-for="Name"/>
+    </div>
+    <div class="form-group">
+        <label>Телефон:</label>
+        <input asp-for="MobilePhone" placeholder="+375 (XX) XXX-XX-XX"/>
+    </div>
+    <div class="form-group">
+        <label>Должность:</label>
+        <input asp-for="JobTitle"/>
+    </div>
+    <div class="form-group">
+        <label>Дата рождения:</label>
+        <input asp-for="BirthDate" type="date" value="@(Model.BirthDate.HasValue ? Model.BirthDate.Value.ToString("yyyy-MM-dd") : "-")" />
+    </div>
+    <div class="form-footer-space">
+        <button type="button" id="deleteContactBtn" class="btn btn-delete">Удалить</button>
+        <div>
+            <button type="button" formmethod="dialog" class="btn btn-cancel" onclick="document.getElementById('Popup').close()">Отмена</button>
+            <button type="submit" class="btn btn-add">Сохранить</button>
+        </div>
+    </div>
+</form>

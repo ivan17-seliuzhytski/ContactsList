@@ -1,0 +1,43 @@
+@model IEnumerable<Contacts.Models.Contact>
+
+<div class="container">
+    <div class="page-header">
+        <h2>Контакты</h2>
+        <button class="btn btn-add open-popup-btn" data-id="0">+ Добавить контакт</button>
+    </div>
+
+    <table class="contacts-table">
+        <thead>
+            <tr>
+                <th>Имя</th>
+                <th>Телефон</th>
+                <th>Должность</th>
+                <th>Дата рождения</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr class="clickable-row open-popup-btn" data-id="@item.Id">
+                        <td><strong>@item.Name</strong></td>
+                        <td>@item.MobilePhone</td>
+                        <td>@(string.IsNullOrEmpty(item.JobTitle) ? "—" : item.JobTitle)</td>
+                        <td>@(item.BirthDate.HasValue ? item.BirthDate.Value.ToString("dd.MM.yyyy") : "—")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4">Список пуст</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<dialog id="Popup">
+    <div id="popup"></div>
+</dialog>

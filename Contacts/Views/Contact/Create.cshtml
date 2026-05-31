@@ -1,0 +1,25 @@
+@model Contacts.Models.Contact
+
+<h3>Добавить контакт</h3>
+<form asp-action="Save" asp-controller="Contact" method="post" id="contactForm">
+    <div class="form-group">
+        <label>Имя:</label>
+        <input asp-for="Name"/>
+    </div>
+    <div class="form-group">
+        <label>Телефон:</label>
+        <input asp-for="MobilePhone" placeholder="+375 (XX) XXX-XX-XX"/>
+    </div>
+    <div class="form-group">
+        <label>Должность:</label>
+        <input asp-for="JobTitle"/>
+    </div>
+    <div class="form-group">
+        <label>Дата рождения:</label>
+        <input asp-for="BirthDate" type="date"/>
+    </div>
+    <div class="form-footer">
+        <button type="button" formmethod="dialog" class="btn btn-cancel" onclick="document.getElementById('Popup').close()">Отмена</button>
+        <button type="submit" class="btn btn-add">Добавить</button>
+    </div>
+</form>
